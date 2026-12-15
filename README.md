@@ -24,6 +24,27 @@
 - 할 일마다 소유자(`user_id`)를 기록하고, RLS 정책으로 자기 할 일만 조회·추가·수정·삭제할 수 있습니다.
 - `.env`(접속 키)와 `todo.db`는 `.gitignore`로 저장소에서 뺐습니다.
 
+## DB 구조도
+
+넣은 기능(마감일 표시, 오늘 할 일만 보기)은 열 하나로 충분해서 표는 `todos` 1개입니다.
+2단계에서는 할 일마다 소유 사용자 `user_id`를 적어, Supabase Auth의 사용자 1명과 할 일 여러 개를 잇습니다(1:N).
+
+```mermaid
+erDiagram
+    auth_users ||--o{ todos : "소유 (2단계)"
+    todos {
+        bigint id PK "고유 번호"
+        uuid user_id FK "소유 사용자 (2단계에서 추가)"
+        text title "제목, 비우면 안 됨"
+        date due_date "마감일, 없어도 됨"
+        boolean is_done "완료 여부"
+        timestamptz created_at "만든 시각"
+    }
+```
+
+- 1단계 SQLite에는 `user_id`가 없습니다. 목록 정렬에 쓰는 `is_done`, `due_date`에는 색인을 두었습니다.
+- 열의 자세한 규칙은 [PRD.md](PRD.md)의 5장(SQLite)과 10.2절(PostgreSQL)에 있습니다.
+
 ## 실행
 
 ```powershell
@@ -61,12 +82,12 @@ npm run test:rls   # RLS 정책 자동 검사 (Supabase 없이 실행)
 | 삭제한 뒤 | ![](screenshots/supabase-3-after-delete.jpg) |
 | 앱 서버를 껐다 켠 뒤에도 남아 있음 | ![](screenshots/supabase-4-after-restart.jpg) |
 | Table Editor: `todos`에 행이 쌓이고 `user_id`가 기록됨 | ![](screenshots/supabase-5-table-editor.png) |
-| `todos` 표의 RLS 정책 4개 (조회·추가·수정·삭제, 로그인한 사용자에게만 적용) | ![](screenshots/supabase-6-rls-policies.png) |
+| `todos` 표의 RLS 켜짐(오른쪽 위 "RLS 비활성화" 버튼은 켜져 있을 때만 보임) · 정책 4개(조회·추가·수정·삭제, 로그인한 사용자에게만 적용). "API 비활성화됨"은 비로그인(anon) 권한을 모두 뺐다는 표시 | ![](screenshots/supabase-6-rls-policies.png) |
+| B 계정으로 로그인: A의 할 일 3개가 보이지 않음 (RLS) | ![](screenshots/supabase-7-account-b.jpg) |
 
 캡처의 이메일 주소는 가렸습니다.
 
 ## 확인 기록
-
 
 - 로컬 저장: 앱을 껐다가 켜도 할 일이 남아 있었다
 - 클라우드 전환: Supabase로 바꾼 뒤에도 앱을 껐다가 켜도 할 일이 남아 있었고, Table Editor에 저장된 것을 확인했다

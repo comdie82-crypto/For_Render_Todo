@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할 일</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>할 일</h1>
+      <p class="today" id="today-label"></p>
+    </header>
+
+    <!-- 로그인 화면 -->
+    <section id="auth-view" class="auth-card" hidden>
+      <h2>로그인</h2>
+      <form id="auth-form" novalidate>
+        <label>이메일
+          <input id="email-input" type="email" autocomplete="email" required>
+        </label>
+        <label>비밀번호
+          <input id="password-input" type="password" autocomplete="current-password" minlength="6" required>
+        </label>
+        <div class="auth-actions">
+          <button type="submit" class="primary" data-action="login">로그인</button>
+          <button type="submit" data-action="signup">회원가입</button>
+        </div>
+        <p id="auth-error" class="form-error" role="alert"></p>
+        <p id="auth-info" class="form-info" role="status"></p>
+      </form>
+    </section>
+
+    <!-- 할 일 화면 (로그인 후) -->
+    <section id="todo-view" hidden>
+      <div class="user-bar">
+        <span id="user-email"></span>
+        <button type="button" id="logout-btn">로그아웃</button>
+      </div>
+
+      <form id="add-form" class="add-form" novalidate>
+        <div class="add-row">
+          <input id="title-input" type="text" placeholder="할 일을 입력하세요" maxlength="200" autocomplete="off" aria-label="할 일 내용">
+          <input id="due-input" type="date" aria-label="마감일">
+          <button type="submit">추가</button>
+        </div>
+        <p id="form-error" class="form-error" role="alert"></p>
+      </form>
+
+      <nav class="view-tabs" aria-label="보기 전환">
+        <button type="button" class="tab active" data-view="all">전체</button>
+        <button type="button" class="tab" data-view="today">오늘</button>
+      </nav>
+
+      <ul id="todo-list" class="todo-list"></ul>
+      <p id="empty-message" class="empty" hidden></p>
+      <p id="load-error" class="form-error" role="alert"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

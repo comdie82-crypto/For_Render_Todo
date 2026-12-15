@@ -45,23 +45,25 @@ npm run test:rls   # RLS 정책 자동 검사 (Supabase 없이 실행)
 
 ### 1단계: 로컬 SQLite
 
-<!-- screenshots/ 폴더에 캡처를 넣고 파일 이름을 맞춰 주세요 -->
 | 장면 | 화면 |
 |---|---|
-| 할 일 추가 · 마감일 표시 | ![](screenshots/local-1-list.png) |
-| 완료 표시 · 삭제 | ![](screenshots/local-2-done-delete.png) |
-| 앱을 껐다 켠 뒤에도 남아 있음 | ![](screenshots/local-3-after-restart.png) |
+| 할 일 목록 · 마감일 표시(오늘) · 완료 표시 | ![](screenshots/local-1-list.jpg) |
+| 할 일 추가(지난 마감일은 "지남") | ![](screenshots/local-2-before-delete.jpg) |
+| 삭제한 뒤 | ![](screenshots/local-3-after-delete.jpg) |
+| 앱 서버를 껐다 켠 뒤에도 남아 있음 | ![](screenshots/local-4-after-restart.jpg) |
 
 ### 2단계: Supabase
 
 | 장면 | 화면 |
 |---|---|
-| 로그인 후 할 일 목록 | ![](screenshots/supabase-1-list.png) |
-| 완료 표시 · 삭제 | ![](screenshots/supabase-2-done-delete.png) |
-| 앱을 껐다 켠 뒤에도 남아 있음 | ![](screenshots/supabase-3-after-restart.png) |
-| Table Editor: `todos`에 행이 쌓이고 `user_id`가 기록됨 | ![](screenshots/supabase-4-table-editor.png) |
-| RLS 켜짐 · 정책 4개 | ![](screenshots/supabase-5-rls-policies.png) |
-| B 계정: A의 할 일이 보이지 않음 | ![](screenshots/supabase-6-account-b.png) |
+| 로그인 후 내 할 일 목록 | ![](screenshots/supabase-1-list.jpg) |
+| 할 일 추가 · 완료 표시 | ![](screenshots/supabase-2-done-before-delete.jpg) |
+| 삭제한 뒤 | ![](screenshots/supabase-3-after-delete.jpg) |
+| 앱 서버를 껐다 켠 뒤에도 남아 있음 | ![](screenshots/supabase-4-after-restart.jpg) |
+| Table Editor: `todos`에 행이 쌓이고 `user_id`가 기록됨 | ![](screenshots/supabase-5-table-editor.png) |
+| `todos` 표의 RLS 정책 4개 (조회·추가·수정·삭제, 로그인한 사용자에게만 적용) | ![](screenshots/supabase-6-rls-policies.png) |
+
+캡처의 이메일 주소는 가렸습니다.
 
 ## 확인 기록
 

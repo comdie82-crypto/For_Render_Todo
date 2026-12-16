@@ -5,7 +5,16 @@ const { PORT } = require('./config');
 const { createSupabase } = require('./supabase');
 
 const app = express();
-const HOST = '127.0.0.1';
+// 어느 주소에서 요청을 받을지 정합니다.
+// - Render(환경변수 RENDER가 자동으로 들어옴): 0.0.0.0 = 이 컴퓨터로 들어오는 모든 주소에서 받음
+// - 내 컴퓨터: 127.0.0.1 = 이 컴퓨터 안에서 보낸 요청만 받음 (같은 와이파이의 다른 기기에 열리지 않게)
+// - HOST 환경변수를 주면 그 값을 우선 사용
+const HOST = process.env.HOST || (process.env.RENDER ? '0.0.0.0' : '127.0.0.1');
+
+// Render는 앞단 프록시가 HTTPS를 처리하고 서버에는 http로 넘겨 줍니다.
+// 프록시가 알려 주는 원래 프로토콜(X-Forwarded-Proto)을 믿어야 req.protocol이 https가 됩니다.
+// (가입 확인 메일의 돌아갈 주소, 쿠키의 secure 옵션에 쓰임)
+app.set('trust proxy', 1);
 
 app.disable('x-powered-by');
 app.use(express.json({ limit: '10kb' }));
@@ -257,8 +266,10 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: '서버 오류가 발생했습니다.' });
 });
 
-// localhost가 IPv4/IPv6 어느 쪽으로 연결돼도 열리게. 두 주소 모두 내 컴퓨터 안에서만 접속 가능.
 http.createServer(app).listen(PORT, HOST, () => {
-  console.log(`Todo 앱 (Supabase): http://localhost:${PORT}`);
+  console.log(`Todo 앱 (Supabase): ${HOST}:${PORT} 에서 요청을 받습니다 (내 컴퓨터라면 http://localhost:${PORT})`);
 });
-http.createServer(app).on('error', () => {}).listen(PORT, '::1');
+// 내 컴퓨터에서는 localhost가 IPv6(::1)로 연결돼도 열리게. 이 주소도 내 컴퓨터 안에서만 접속 가능.
+if (HOST === '127.0.0.1') {
+  http.createServer(app).on('error', () => {}).listen(PORT, '::1');
+}

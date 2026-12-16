@@ -23,6 +23,7 @@ function createSupabase(req, res) {
               path: '/',
               httpOnly: true, // 화면 JS에서 토큰을 읽을 수 없게
               sameSite: 'lax', // 다른 사이트에서 보낸 요청에는 쿠키를 싣지 않게
+              secure: req.secure, // https로 열렸을 때(Render)는 https로만 쿠키를 보내게. 로컬 http에서는 꺼짐
             })
           );
         }
